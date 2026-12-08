@@ -1,0 +1,151 @@
+/* ── Chat Container (scrollable middle section) ── */
+.chats {
+    width: min(720px, 90%);
+    align-self: center;          /* center within stretch parent */
+    padding: 24px 0 16px;
+    overflow-y: auto;
+    overflow-x: hidden;          /* prevent code blocks from blowing out width */
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    /* hide scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.chats::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── New Chat Empty State ── */
+.welcome-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-title {
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.5;
+    letter-spacing: -0.2px;
+    margin: 0;
+    text-align: center;
+}
+
+/* ── Message container ── */
+.chat-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;                /* allow shrinking width wise */
+    flex-shrink: 0;              /* NEVER shrink vertically, force scroll instead */
+    overflow: visible;
+}
+
+/* ── USER MESSAGE (right bubble) ── */
+.userDiv {
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.userMessage {
+    max-width: 65%;
+    padding: 10px 15px;
+    background-color: var(--user-message-bg);
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    text-align: left;
+}
+
+/* ── GPT MESSAGE (left text block) ── */
+.gptDiv {
+    display: flex;
+    justify-content: flex-start;
+    min-width: 0;                /* shrink below content width horizontally */
+    flex-shrink: 0;              /* don't shrink vertically */
+    overflow: visible;
+}
+
+.gptMessage {
+    width: 100%;
+    min-width: 0;
+    padding: 2px 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-color);
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* ── Markdown content resets inside GPT messages ── */
+.gptMessage p {
+    margin: 0 0 10px;
+}
+
+.gptMessage p:last-child {
+    margin-bottom: 0;
+}
+
+.gptMessage h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 14px 0 6px;
+}
+
+.gptMessage h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 12px 0 5px;
+}
+
+.gptMessage h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 4px;
+}
+
+.gptMessage ul,
+.gptMessage ol {
+    padding-left: 20px;
+    margin: 6px 0;
+}
+
+.gptMessage li {
+    margin-bottom: 4px;
+}
+
+.gptMessage code:not(pre code) {
+    background-color: var(--user-message-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* ── Code blocks — scroll horizontally, never break layout ── */
+.gptMessage pre {
+    overflow-x: auto;           /* horizontal scroll on wide code */
+    max-width: 100%;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+}
+
+.hljs {
+    border-radius: 12px;
+    font-size: 13px;
+    padding: 14px 16px !important;
+    margin: 8px 0;
+    display: block;             /* enforce block — prevents inline side-by-side */
+    white-space: pre;           /* preserve code formatting but allow horiz scroll */
+    overflow-x: auto;
+}
